@@ -1,0 +1,1 @@
+"""Yerel Asistan uygulama paketi."""
