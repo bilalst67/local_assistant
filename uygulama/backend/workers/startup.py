@@ -1,5 +1,6 @@
 """BaslatWorker arka plan işçisi."""
 
+import subprocess
 import time
 import urllib.request
 

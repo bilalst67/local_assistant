@@ -3,6 +3,7 @@
 import re
 
 from ...backend.workers import SohbetWorker
+from ...config import SISTEM_TALIMATI
 
 
 class WindowChatMixin:
