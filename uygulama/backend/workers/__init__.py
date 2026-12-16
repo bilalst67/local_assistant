@@ -7,6 +7,7 @@ from .tags import EtiketGetirWorker
 from .model_switch import ModelGecisWorker
 from .chat import SohbetWorker
 from .download import IndirmeWorker
+from .shutdown import OllamaKapatWorker
 
 __all__ = [
     "OllamaKurulumWorker",
@@ -16,4 +17,5 @@ __all__ = [
     "ModelGecisWorker",
     "SohbetWorker",
     "IndirmeWorker",
+    "OllamaKapatWorker",
 ]

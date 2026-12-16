@@ -31,7 +31,7 @@ class WindowDownloadsMixin:
         self.balonlar.append(terminal_karti)
         self.en_alta_kaydir()
 
-        self.indirme_worker = IndirmeWorker(model_adi, self.onceki_aktif_model, self.kullanici_sifresi)
+        self.indirme_worker = IndirmeWorker(model_adi, self.onceki_aktif_model)
         terminal_karti.iptal_onaylandi_sinyal.connect(self.indirme_worker.iptal_et)
         self.indirme_worker.ilerleme_sinyal.connect(
             lambda b, r, y, s, a: (terminal_karti.guncelle(b, r, y, s, a), self.en_alta_kaydir())

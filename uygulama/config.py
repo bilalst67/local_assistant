@@ -1,7 +1,5 @@
 """Uygulama varsayılanları."""
 
-SIFRE = ""
-
 SISTEM_TALIMATI = {
     'role': 'system',
     'content': 'Her zaman akıcı ve net Türkçe konuşan bir asistansın. Kullanıcı İngilizce yazmadıkça asla İngilizce cevap verme.'

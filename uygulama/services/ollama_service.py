@@ -17,7 +17,7 @@ def yuklu_modelleri_getir():
     except Exception:
         return [{"ad": "qwen3.5:4b", "boyut": "-"}]
 
-def yarim_kalan_dosyalari_temizle(model_adi, sifre=""):
+def yarim_kalan_dosyalari_temizle(model_adi):
     """Yarım kalmış Ollama indirme (-partial) dosyalarını diskten temizler."""
     temizlenen = 0
     olasi_dizinler = [
@@ -32,13 +32,24 @@ def yarim_kalan_dosyalari_temizle(model_adi, sifre=""):
                     os.remove(dosya)
                     temizlenen += 1
                 except PermissionError:
-                    if sifre:
-                        subprocess.run(
-                            f'echo "{sifre}" | sudo -S rm -f "{dosya}"',
-                            shell=True, capture_output=True
+                    try:
+                        islem = subprocess.run(
+                            ["pkexec", "rm", "-f", dosya],
+                            capture_output=True, text=True
                         )
-                        temizlenen += 1
-                except Exception:
-                    pass
+                    except OSError as hata:
+                        raise RuntimeError(
+                            f"Yetkili dosya temizliği başlatılamadı: {hata}"
+                        ) from hata
+                    if islem.returncode != 0:
+                        detay = islem.stderr.strip() or f"Çıkış kodu: {islem.returncode}"
+                        raise RuntimeError(
+                            f"Yetkili dosya temizliği başarısız: {detay}"
+                        )
+                    temizlenen += 1
+                except FileNotFoundError:
+                    continue
+                except OSError as hata:
+                    raise RuntimeError(f"Geçici dosya silinemedi: {hata}") from hata
     subprocess.run(["ollama", "rm", model_adi], capture_output=True)
     return temizlenen

@@ -12,11 +12,10 @@ class IndirmeWorker(DownloadCleanupMixin, QThread):
     ilerleme_sinyal = pyqtSignal(str, str, int, str, bool)
     bitti_sinyal = pyqtSignal(str, bool, bool)
 
-    def __init__(self, hedef_model, aktif_model, sifre):
+    def __init__(self, hedef_model, aktif_model):
         super().__init__()
         self.hedef_model = hedef_model
         self.aktif_model = aktif_model
-        self.sifre = sifre
         self.iptal_edildi = False
         self.alt_islem = None
 

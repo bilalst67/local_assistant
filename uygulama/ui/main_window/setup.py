@@ -3,7 +3,7 @@
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QLineEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
-from ...config import SISTEM_TALIMATI, SIFRE
+from ...config import SISTEM_TALIMATI
 
 
 class WindowSetupMixin:
@@ -17,7 +17,8 @@ class WindowSetupMixin:
         self.balonlar = []
         self.aktif_bot_balonu = None
         self.aktif_terminal_karti = None
-        self.kullanici_sifresi = SIFRE
+        self._kapanis_islemi_basladi = False
+        self._kapanis_islemi_bitti = False
 
         merkez = QWidget()
         self.setCentralWidget(merkez)
